@@ -19,7 +19,13 @@ from mkdocs.structure.files import File
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = ROOT / "data" / "qr_labels.yaml"
-INSPECTION_IDS = {"daily": "일일", "weekly": "주간", "monthly": "월간", "quarterly": "분기·반기", "annual": "연간"}
+CHECKLISTS = ROOT / "data" / "checklists.yaml"
+
+
+def _inspection_ids() -> dict[str, str]:
+    """점검표 목록은 data/checklists.yaml 에서 읽습니다 (id → 제목)."""
+    data = yaml.safe_load(CHECKLISTS.read_text(encoding="utf-8"))
+    return {c["id"]: c["title"] for c in data["checklists"]}
 
 
 def _page_url(site_url: str, page: str, anchor: str = "") -> str:
@@ -50,9 +56,9 @@ def _qr_uri(page: str, anchor: str = "") -> str:
 def _load_labels() -> list[dict]:
     labels = yaml.safe_load(LABELS.read_text(encoding="utf-8")).get("labels", [])
     known = {l["page"] for l in labels if not l.get("anchor")}
-    for cid, name in INSPECTION_IDS.items():  # 점검 페이지는 자동 포함
+    for cid, name in _inspection_ids().items():  # 점검 페이지는 자동 포함
         if f"inspection/{cid}.md" not in known:
-            labels.append({"label": f"{name} 점검표", "page": f"inspection/{cid}.md", "auto": True})
+            labels.append({"label": f"{name}표" if name.endswith("점검") else f"{name} 점검표", "page": f"inspection/{cid}.md", "auto": True})
     return labels
 
 
