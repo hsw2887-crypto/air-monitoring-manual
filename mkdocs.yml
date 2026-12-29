@@ -1,0 +1,93 @@
+site_name: 대기환경측정망 운영·점검 매뉴얼
+site_description: 대기환경측정망 설치·운영지침 기반 측정소 운영 및 점검 매뉴얼
+site_author: 대기측정망부
+# 배포 시 GitHub 아이디·저장소 이름으로 자동 설정됩니다 (QR 주소도 이 값 기준)
+# 로컬 미리보기에서는 기본값(127.0.0.1)을 사용합니다
+site_url: !ENV [SITE_URL, 'http://127.0.0.1:8000/']
+repo_url: !ENV [REPO_URL, 'https://github.com/']
+edit_uri: edit/main/docs/
+copyright: 내부 업무용 참고자료 — 법적 효력은 대기환경측정망 설치·운영지침 원문에 따릅니다.
+
+theme:
+  name: material
+  language: ko
+  palette:
+    - scheme: default
+      primary: teal
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: 다크 모드
+    - scheme: slate
+      primary: teal
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: 라이트 모드
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - content.action.edit
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      # 한글은 공백 기준으로 검색됩니다
+      separator: '[\s\-,:!=\[\]()"/]+'
+
+# data/checklists.yaml → 점검표 페이지를 빌드 시 자동 생성
+hooks:
+  - hooks/checklists.py   # 먼저 실행 (점검 페이지 생성)
+  - hooks/qr.py           # 그 다음 QR 생성
+
+extra_css:
+  - assets/css/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      # 한글 제목도 #앵커가 되도록 (QR로 특정 절에 바로 이동)
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.critic
+  - pymdownx.mark
+
+nav:
+  - 홈: index.md
+  - 지침 요약:
+      - guideline/index.md
+      - 1. 총칙: guideline/01-general.md
+      - 2. 측정망 종류: guideline/02-network-types.md
+      - 3. 측정소 설치: guideline/03-station-siting.md
+      - 4. 측정기기 운영관리: guideline/04-operation.md
+      - 5. 정도관리(QA/QC): guideline/05-qaqc.md
+      - 6. 자료관리: guideline/06-data.md
+  - 점검 매뉴얼:
+      - inspection/index.md
+      - 일일 점검: inspection/daily.md
+      - 주간 점검: inspection/weekly.md
+      - 월간 점검: inspection/monthly.md
+      - 분기·반기 점검: inspection/quarterly.md
+      - 연간 점검: inspection/annual.md
+  - 장애 대응:
+      - troubleshooting/index.md
+  - QR 라벨: qr-labels.md
+  - 개정 이력: changelog.md
