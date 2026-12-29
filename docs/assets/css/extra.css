@@ -1,0 +1,36 @@
+/* 점검표 표 가독성 */
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset table:not([class]) td:nth-child(5) { white-space: nowrap; }
+
+/* 화면에서는 서명란 숨김, 인쇄 시에만 표시 */
+.print-header { display: none; }
+
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-button,
+  .md-content__button, .admonition.warning { display: none !important; }
+  .print-header { display: block; }
+  .md-content { margin: 0 !important; max-width: 100% !important; }
+  .md-typeset table:not([class]) { font-size: 9pt; }
+  .md-typeset h2 { page-break-after: avoid; }
+  tr { page-break-inside: avoid; }
+}
+
+/* ── QR ─────────────────────────────── */
+.qr-box { margin-top: 2rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.qr-box img { display: block; margin-top: .5rem; background: #fff; }
+.print-qr { display: none; }
+
+.qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; }
+.qr-label { border: 1px dashed #999; border-radius: 6px; padding: .6rem; text-align: center;
+            background: #fff; color: #000; break-inside: avoid; }
+.qr-label img { width: 100%; max-width: 140px; }
+.qr-title { font-weight: 700; font-size: .8rem; margin-top: .2rem; }
+.qr-note  { font-size: .62rem; color: #444; }
+.qr-url   { font-size: .5rem; color: #888; word-break: break-all; margin-top: .2rem; }
+
+@media print {
+  .qr-box { display: none; }
+  .print-qr { display: block; float: right; width: 2.6cm; margin: 0 0 .3cm .3cm; }
+  .qr-grid { grid-template-columns: repeat(3, 5.5cm); gap: .4cm; }  /* A4 한 장에 3×4 */
+  .qr-label { height: 6.4cm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
