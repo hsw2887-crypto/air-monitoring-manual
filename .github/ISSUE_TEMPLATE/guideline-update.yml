@@ -1,0 +1,26 @@
+name: 지침 개정 반영 / 내용 수정 요청
+description: 지침 개정사항이나 매뉴얼 오류를 알려주세요
+labels: ["지침개정"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: 해당 페이지 또는 조항
+      placeholder: "예) 주간 점검 > 시료채취부 / 지침 제○조"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 현재 내용
+  - type: textarea
+    id: proposed
+    attributes:
+      label: 수정할 내용 (지침 원문 근거 포함)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 근거 지침 개정일
+      placeholder: "예) 20XX.XX.XX 개정"
