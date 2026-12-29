@@ -82,11 +82,13 @@ nav:
       - 6. 자료관리: guideline/06-data.md
   - 점검 매뉴얼:
       - inspection/index.md
-      - 일일 점검: inspection/daily.md
+      - 수시 점검: inspection/routine.md
       - 주간 점검: inspection/weekly.md
       - 월간 점검: inspection/monthly.md
-      - 분기·반기 점검: inspection/quarterly.md
-      - 연간 점검: inspection/annual.md
+      - 안전 점검: inspection/safety.md
+      - 기상장비 점검: inspection/meteo.md
+      - 산성강하물 측정기 점검: inspection/acid.md
+      - 정기 교정·검정: inspection/periodic.md
   - 장애 대응:
       - troubleshooting/index.md
   - QR 라벨: qr-labels.md
