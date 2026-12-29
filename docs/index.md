@@ -11,7 +11,7 @@
 - :material-book-open-variant: **[지침 요약](guideline/index.md)**  
   측정망 종류, 측정소 설치기준, 운영관리, 정도관리, 자료관리
 - :material-clipboard-check: **[점검 매뉴얼](inspection/index.md)**  
-  일일·주간·월간·분기·연간 점검표 (인쇄·CSV 지원)
+  수시·주간·월간·안전·기상·산성강하물·정기교정 점검표 (인쇄·CSV 지원)
 - :material-wrench: **[장애 대응](troubleshooting/index.md)**  
   증상별 원인과 조치 절차
 - :material-history: **[개정 이력](changelog.md)**  
@@ -24,5 +24,5 @@
 | 항목 | 내용 |
 |---|---|
 | 지침명 | 대기환경측정망 설치·운영지침 |
-| 반영 개정일 | *(입력 필요)* |
-| 소관 | *(입력 필요)* |
+| 반영 개정본 | 2022년판 (2022년 3월 적용) |
+| 소관 | 환경부·국립환경과학원 |
