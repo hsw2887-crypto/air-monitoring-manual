@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────
+# QR 라벨 목록 — 측정소·장비에 붙일 QR 코드를 정의합니다.
+#
+#   label : 라벨에 인쇄될 이름
+#   page  : 연결할 매뉴얼 페이지 (docs/ 기준 경로, .md 포함)
+#   anchor: (선택) 페이지 안의 특정 제목으로 바로 이동 (예: 시료채취부)
+#   note  : (선택) 라벨 하단 작은 글씨 (측정소명, 장비번호 등)
+#
+# 점검 페이지(daily~annual)는 여기 적지 않아도 자동으로 QR이 만들어집니다.
+# ※ QR 주소는 mkdocs.yml 의 site_url 을 기준으로 만들어지니 꼭 실제 주소로 바꾸세요.
+# ─────────────────────────────────────────────────────────────
+labels:
+  - label: 매뉴얼 홈
+    page: index.md
+  - label: 장애 대응
+    page: troubleshooting/index.md
+    note: 장애 발생 시 스캔
+  - label: 시료채취부 점검
+    page: inspection/weekly.md
+    anchor: 시료채취부
+    note: 매니폴드 부착용
+  - label: 정도관리(QA/QC)
+    page: guideline/05-qaqc.md
+    note: 교정 작업 전 확인
